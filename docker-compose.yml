@@ -1,0 +1,34 @@
+version: '3.9'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: demo-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 21258era#met
+      MYSQL_DATABASE: your_indexno
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build:
+      context: ./backend2
+    container_name: backend2
+    ports:
+      - "8085:8085"
+    depends_on:
+      - mysql
+
+  frontend:
+    build:
+      context: ./frontend2
+    container_name: frontend2
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+
+volumes:
+  db_data:
